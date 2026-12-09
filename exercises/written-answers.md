@@ -64,3 +64,15 @@ I made `Library` know whether an item is on loan since it already stores the loa
 
 **Extension 2a:** room got booked by someone else, so the system says it's unavailable and nothing is saved.
 **Extension 2b:** end time isn't after start time, so the system asks the student to fix it and nothing changes.
+
+## Chapter 9: Design principles
+
+### Java features and SOLID
+
+Interfaces as reference types line up with DIP (like `Manager` using `IWorker`), and generics line up with OCP since `Box.max` works for any `Comparable` type without new code.
+`private` fields help SRP by keeping each class in charge of its own state, and calling the parent constructor helps LSP by keeping the parent's setup valid.
+
+### Which principle does Report violate?
+
+SRP, because building the text, saving to a file and emailing are three separate reasons to change.
+I'd keep text in `Report` and move the other two into `ReportFileWriter` and `ReportEmailer`.
