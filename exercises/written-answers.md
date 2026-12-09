@@ -90,3 +90,19 @@ That's why they can't depend on UI or database classes.
 
 **Why are layers so common?** Each layer only needs to know what the layer below offers, so layers can be understood, tested and swapped separately.
 The cost is some extra indirection when a change touches every layer.
+
+## Chapter 11: The Clean Architecture
+
+**Why shouldn't high-level policies depend on low-level ones?** Details like the UI or database change a lot for reasons unrelated to the business rules.
+If the core depended on them, every one of those changes would break the core and make it hard to test.
+
+**Where is the DIP applied?** The interactor talks to the Presenter through the Output Boundary and to storage through the Data Access Interface, and both interfaces live in the use case layer.
+So control flows outward but the source code dependencies still point inward.
+
+**What should the Input Boundary return?** `void`, because results go out through the Output Boundary to the Presenter, not back to the Controller.
+
+**How would the CA engine be built?** A main method creates the data access object, view model and presenter first, then passes them into the interactor, then the interactor into the controller, then the controller into the view.
+Only main knows the concrete classes, so a test version could swap in a fake data access object.
+
+**SOLID in Clean Architecture?** Each class has one job (SRP), new use cases are new classes (OCP), any data access implementation can be swapped in (LSP), and each use case has its own small boundaries (ISP).
+The boundaries are owned by the use case layer and implemented outside it, which is DIP.
