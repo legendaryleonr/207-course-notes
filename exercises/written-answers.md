@@ -76,3 +76,17 @@ Interfaces as reference types line up with DIP (like `Manager` using `IWorker`),
 
 SRP, because building the text, saving to a file and emailing are three separate reasons to change.
 I'd keep text in `Report` and move the other two into `ReportFileWriter` and `ReportEmailer`.
+
+## Chapter 10: Layered architectures
+
+**What does a policy look like in code?** It can be anything from one `if` (only place a hold if the item is on loan) to a whole class that enforces a rule.
+What makes it high or low level is how close it is to input/output, not its size.
+
+**Is an event listener high or low level?** Low level, since the UI framework calls it directly with the raw click or key event.
+It should just pass the request on to a controller instead of doing business logic.
+
+**What level are entities?** The highest level, because they hold the core rules of the problem domain.
+That's why they can't depend on UI or database classes.
+
+**Why are layers so common?** Each layer only needs to know what the layer below offers, so layers can be understood, tested and swapped separately.
+The cost is some extra indirection when a change touches every layer.
